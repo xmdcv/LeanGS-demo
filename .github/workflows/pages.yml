@@ -1,9 +1,13 @@
 name: Deploy GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      confirm_publication:
+        description: 'Publish this project website publicly after review'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,6 +20,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ inputs.confirm_publication && !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
