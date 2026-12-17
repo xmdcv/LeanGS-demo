@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeanGS · ACM Multimedia 2026</title>
+  <meta name="description" content="LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color. ACM Multimedia 2026." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:title" content="LeanGS · ACM Multimedia 2026" />
+  <meta property="og:description" content="Compact 3D Gaussian Splatting: 24.88 MB average models with 96.3% less storage. Paper, method, results and interactive scenes." />
+  <meta property="og:image" content="../assets/paper/teaser.webp" />
+  <meta property="og:type" content="website" />
+  <meta name="citation_title" content="LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color" />
+  <meta name="citation_author" content="Mingda Xu" />
+  <meta name="citation_author" content="Xuanchen Lu" />
+  <meta name="citation_author" content="Boyu Cao" />
+  <meta name="citation_author" content="Xiaohan Zhang" />
+  <meta name="citation_author" content="Qi Liu" />
+  <meta name="citation_publication_date" content="2026" />
+  <meta name="citation_conference_title" content="Proceedings of the 34th ACM International Conference on Multimedia" />
+  <meta name="citation_doi" content="10.1145/3767308.3835628" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#abstract">Skip to content</a>
+  <nav class="topnav" aria-label="Page navigation"><a class="wordmark" href="#">LeanGS</a><div><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="../index.html#explore">Interactive demo ↗</a></div></nav>
+  <main>
+    <header class="paper-header content">
+      <p class="venue">ACM MULTIMEDIA 2026</p>
+      <h1>LeanGS</h1>
+      <h2 class="paper-title">Compact 3D Gaussian Splatting with<br class="desktop-break" /> Attention-Weighted Pruning and<br class="desktop-break" /> Factored View-Dependent Color</h2>
+      <div class="authors"><a href="https://github.com/xmdcv">Mingda Xu<sup>*</sup></a><span>Xuanchen Lu<sup>*</sup></span><span>Boyu Cao</span><span>Xiaohan Zhang</span><span>Qi Liu<sup>†</sup></span></div>
+      <p class="institution">South China University of Technology</p>
+      <p class="author-note">* Equal contribution &nbsp;&nbsp; † Corresponding author</p>
+      <div class="resources">
+        <a class="resource" href="https://doi.org/10.1145/3767308.3835628"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4ZM14 3v5h4M9 12h6M9 16h6"/></svg> Paper</a>
+        <a class="resource" href="https://github.com/xmdcv/LeanGS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg> Code</a>
+        <a class="resource resource-demo" href="../index.html#explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8V4Z"/></svg> Interactive demo</a>
+        <a class="resource" href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6H3v7h5c0 3-1 5-4 6M21 6h-6v7h5c0 3-1 5-4 6"/></svg> Citation</a>
+      </div>
+    </header>
+
+    <figure class="teaser content"><img src="../assets/paper/teaser.webp" alt="Paper overview. On Truck and Playroom, LeanGS preserves visual quality with smaller models than PUP 3D-GS. A radar plot summarizes ranks across the compared methods." width="2400" height="867" fetchpriority="high" /><figcaption><strong>Compact scenes, preserved detail.</strong> LeanGS reduces standard 3DGS storage by 96.3%, with a 0.06 dB average PSNR decrease across 13 benchmark scenes.</figcaption></figure>
+
+    <section class="content abstract-section" id="abstract">
+      <h2>Abstract</h2>
+      <p>3D Gaussian Splatting (3DGS) enables real-time, high-quality novel view synthesis, but its models routinely exceed 600 MB because each scene stores many primitives with high-dimensional view-dependent attributes. We present <strong>LeanGS</strong>, a compact 3DGS framework that jointly removes redundant primitives and reduces per-Gaussian appearance storage without post-hoc compression. For primitives, we interpret alpha blending as a rendering-attention mechanism and use an energy-retention objective to derive scene-adaptive pruning budgets. For appearance, we introduce Factored View-Dependent Color, which replaces 48 spherical-harmonic coefficients with 5 scalar weights over a shared view basis, reducing per-Gaussian attributes from 62 to 22. Across Mip-NeRF 360, Tanks &amp; Temples, and Deep Blending (13 scenes), LeanGS shrinks standard 3DGS models from 675 MB to 24.88 MB on average with 90% fewer Gaussians and only a 0.06 dB PSNR drop. It also remains compatible with post-hoc quantization, reaching 9.2 MB when further compressed.</p>
+    </section>
+
+    <section class="tinted" id="results"><div class="content">
+      <h2>Compact by design</h2>
+      <p class="section-lead">Reduce the number of primitives and the data stored for each one.</p>
+      <div class="result-highlights"><div><strong>24.88 <span>MB</span></strong><p>Average model size</p></div><div><strong>96.3<span>%</span></strong><p>Storage reduction</p></div><div><strong>0.06 <span>dB</span></strong><p>Average PSNR decrease</p></div></div>
+      <div class="table-wrap"><table><caption>Results reported in the paper across 13 benchmark scenes.</caption><thead><tr><th scope="col">Representation</th><th scope="col">Model size</th><th scope="col">Gaussians</th><th scope="col">Attributes per Gaussian</th></tr></thead><tbody><tr><th scope="row">Standard 3DGS</th><td>675.38 MB</td><td>3.01 M</td><td>62</td></tr><tr class="ours"><th scope="row">LeanGS (ours)</th><td>24.88 MB</td><td>0.29 M</td><td>22</td></tr></tbody></table></div>
+      <p class="result-note">Model size and Gaussian count are averages across the paper's 13 scenes. Results above are before optional post-hoc compression. Browser export download sizes are shown separately in the interactive viewer.</p>
+    </div></section>
+
+    <section class="content method-section" id="method">
+      <h2>Method overview</h2>
+      <p class="section-lead">Two complementary modules, optimized together during training.</p>
+      <figure class="pipeline"><img src="../assets/paper/pipeline.png" alt="LeanGS pipeline. Attention-weighted pruning removes low-contribution Gaussians, and factored view-dependent color replaces per-Gaussian spherical harmonics with a shared learned view basis." width="1302" height="528" loading="lazy" /></figure>
+      <div class="method-columns"><article><h3><span>01</span> Attention-weighted pruning</h3><p>Interpret alpha blending as rendering attention. Aggregate contributions over views and formulate pruning as an energy-retention problem to derive scene-adaptive pruning budgets.</p></article><article><h3><span>02</span> Factored view-dependent color</h3><p>Represent view-dependent appearance using five scalar mixing weights over a shared learned basis, replacing 48 spherical-harmonic coefficients and reducing per-Gaussian attributes from 62 to 22.</p></article></div>
+    </section>
+
+    <section class="tinted demo-section" id="demo"><div class="content">
+      <h2>Explore the scenes</h2>
+      <p class="section-lead">Move through real LeanGS scenes directly in your browser.</p>
+      <div class="demo-grid"><a class="demo-card" href="../viewer.html?demo=garden"><img src="../assets/previews/garden.jpg" alt="Garden rendered with LeanGS" width="1200" height="800" loading="lazy" /><span><strong>Garden</strong><small>Mip-NeRF 360</small><em aria-hidden="true">↗</em></span></a><a class="demo-card" href="../viewer.html?demo=truck"><img src="../assets/previews/truck.jpg" alt="Truck rendered with LeanGS" width="1200" height="800" loading="lazy" /><span><strong>Truck</strong><small>Tanks &amp; Temples</small><em aria-hidden="true">↗</em></span></a><a class="demo-card" href="../viewer.html?demo=room"><img src="../assets/previews/room.jpg" alt="Room rendered with LeanGS" width="1200" height="800" loading="lazy" /><span><strong>Room</strong><small>Mip-NeRF 360</small><em aria-hidden="true">↗</em></span></a></div>
+      <a class="all-scenes" href="../index.html#explore">Explore all 13 scenes <span aria-hidden="true">→</span></a>
+      <p class="demo-note">Scene images are actual viewer renders. Each scene opens in a dedicated viewer with orbit, zoom, and an optional view-dependent color mode.</p>
+    </div></section>
+
+    <section class="content citation-section" id="citation">
+      <h2>Citation</h2><p>If you find this work useful, please consider citing our paper.</p>
+      <div class="citation-toolbar"><span>BibTeX</span><button type="button" id="copy-citation">Copy citation</button></div>
+      <pre><code id="bibtex">@inproceedings{xu2026leangs,
+  title = {LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted
+           Pruning and Factored View-Dependent Color},
+  author = {Xu, Mingda and Lu, Xuanchen and Cao, Boyu and
+            Zhang, Xiaohan and Liu, Qi},
+  booktitle = {Proceedings of the 34th ACM International
+               Conference on Multimedia},
+  year = {2026},
+  doi = {10.1145/3767308.3835628}
+}</code></pre><p id="copy-status" class="copy-status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="content"><p>South China University of Technology · ACM Multimedia 2026</p><div><a href="https://doi.org/10.1145/3767308.3835628">Paper</a><a href="https://github.com/xmdcv/LeanGS">Source code</a><a href="../index.html">Interactive viewer</a></div></footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

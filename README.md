@@ -6,7 +6,7 @@ Mingda Xu · Xuanchen Lu · Boyu Cao · Xiaohan Zhang · Qi Liu
 
 South China University of Technology
 
-[Paper](https://doi.org/10.1145/3767308.3835628) · [Training code](https://github.com/xmdcv/LeanGS) · [Deployment guide](docs/DEPLOYMENT.md)
+[Paper](https://doi.org/10.1145/3767308.3835628) · [Paper homepage](paper/) · [Training code](https://github.com/xmdcv/LeanGS) · [Deployment guide](docs/DEPLOYMENT.md)
 
 The project page includes the paper overview, 13 real scene previews, dataset filters, the method figure, a copyable citation, and local model loading. The viewer uses bundled, fixed-version dependencies so scene loading does not depend on an external CDN. The original anonymous repository is kept separately.
 
@@ -16,7 +16,7 @@ The project page includes the paper overview, 13 real scene previews, dataset fi
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open <http://localhost:8765/>. Files must be served over HTTP; opening the HTML directly does not support model loading.
+Open <http://localhost:8765/paper/> for the paper homepage, or <http://localhost:8765/> for the interactive scene collection. Files must be served over HTTP; opening the HTML directly does not support model loading.
 
 ## Viewer details
 
