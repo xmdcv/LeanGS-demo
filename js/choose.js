@@ -55,7 +55,7 @@ document.getElementById("open-local")?.addEventListener("click", async () => {
     const plyBuf = await plyFile.arrayBuffer();
     const { kind } = detectPlySceneKindFromBuffer(plyBuf);
     if (kind !== "leangs") {
-      throw new Error("Not LeanGS PLY (need alpha_*). Use Option C for standard 3DGS.");
+      throw new Error("Not LeanGS PLY (need alpha_*). Use the Standard 3DGS model section.");
     }
     const id = crypto.randomUUID();
     const payload = {
@@ -84,7 +84,7 @@ document.getElementById("open-sh3")?.addEventListener("click", async () => {
     const plyBuf = await plyFile.arrayBuffer();
     const { kind, properties } = detectPlySceneKindFromBuffer(plyBuf);
     if (kind !== "standard3dgs") {
-      throw new Error("Not standard 3DGS (need f_rest_*). LeanGS uses Option B.");
+      throw new Error("Not standard 3DGS (need f_rest_*). Use the LeanGS model section.");
     }
     const sh = inferShDegreeFromProperties(properties);
     setStatus(`Detected standard 3DGS (SH${sh}), saving…`, "loading");
@@ -104,5 +104,5 @@ document.getElementById("open-sh3")?.addEventListener("click", async () => {
 if (location.protocol === "file:") {
   setStatus("Open via http://localhost:8080/ (file:// breaks PLY loading).", "error");
 } else {
-  setStatus("Pick a scene, then open the viewer.", "info");
+  setStatus("Select your local model files to get started.", "info");
 }

@@ -58,10 +58,10 @@ def main() -> int:
     sample = max(1, n // 2000)
     for i in range(0, n, sample):
         x, y, z = f[i * stride + idx["x"]], f[i * stride + idx["y"]], f[i * stride + idx["z"]]
-        vx = R[0][0] * x + R[0][1] * y + R[0][2] * z + t[0]
-        vy = R[1][0] * x + R[1][1] * y + R[1][2] * z + t[1]
-        vz = R[2][0] * x + R[2][1] * y + R[2][2] * z + t[2]
-        if vz < 0:
+        # 3DGS JSON stores a camera-to-world rotation and world-space center.
+        # Local +Z is the viewing direction; test points against that optical axis.
+        depth = (x - t[0]) * R[0][2] + (y - t[1]) * R[1][2] + (z - t[2]) * R[2][2]
+        if depth > 0:
             in_front += 1
     ratio = in_front / max(1, (n + sample - 1) // sample)
     print(f"Camera in-front ratio (sampled): {ratio:.1%}")

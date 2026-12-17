@@ -39,7 +39,7 @@ export function invert4(m) {
 }
 
 export function w2cFromViewJson(cam) {
-  // cameras.json stores W2C rotation (rows) + W2C translation (position), same as 3DGS export.
+  // The 3DGS exporter stores camera-to-world rotation and the world-space camera center.
   const m = new Float32Array(16);
   m[0] = cam.rotation[0][0];
   m[1] = cam.rotation[1][0];
@@ -57,7 +57,7 @@ export function w2cFromViewJson(cam) {
   m[13] = cam.position[1];
   m[14] = cam.position[2];
   m[15] = 1;
-  return m;
+  return invert4(m);
 }
 
 /** Match 3DGS getProjectionMatrix (column-major WebGL). */
@@ -456,29 +456,30 @@ export function applyKelloggStyleCamera(
 export function applyViewJsonToViewer(viewer, cam, positions = null) {
   if (!viewer?.camera) return;
 
-  const c2w = invert4(w2cFromViewJson(cam));
-  const position = [c2w[12], c2w[13], c2w[14]];
+  const position = cam.position.slice();
+  // 3DGS cameras look along local +Z with +Y down; Three.js uses -Z with +Y up.
+  const forward = normalize3([cam.rotation[0][2], cam.rotation[1][2], cam.rotation[2][2]]);
+  const cameraUp = normalize3([-cam.rotation[0][1], -cam.rotation[1][1], -cam.rotation[2][1]]);
   const fovY = focal2fov(cam.fy, cam.height) * (180 / Math.PI);
 
   let lookAt;
   let orbitTarget;
   let sceneRadius = 5;
-  const forward = forwardFromC2w(c2w);
 
   if (positions?.length >= 3) {
     const frame = sceneFrameFromPositions(positions);
     sceneRadius = frame.radius;
-    orbitTarget = frame.center;
-    const focusDist = focusDistanceAlongForward(position, forward, orbitTarget, sceneRadius);
-    lookAt = lookAtFromC2w(position, c2w, focusDist);
+    const focusDist = focusDistanceAlongForward(position, forward, frame.center, sceneRadius);
+    lookAt = position.map((v, i) => v + forward[i] * focusDist);
+    orbitTarget = lookAt;
     configureOrbitControls(viewer, sceneRadius);
   } else {
     orbitTarget = null;
-    lookAt = lookAtFromC2w(position, c2w, 3);
+    lookAt = position.map((v, i) => v + forward[i] * 3);
     configureOrbitControls(viewer, sceneRadius);
   }
 
-  applyKelloggStyleCamera(viewer, position, lookAt, COLMAP_CAMERA_UP, {
+  applyKelloggStyleCamera(viewer, position, lookAt, cameraUp, {
     fovYDeg: fovY,
     near: 0.01,
     far: Math.max(1000, sceneRadius * 40),
@@ -495,7 +496,7 @@ export function applyViewJsonToViewer(viewer, cam, positions = null) {
     position,
     lookAt,
     orbitTarget,
-    cameraUp: COLMAP_CAMERA_UP,
+    cameraUp,
     sceneRadius,
   };
 }

@@ -2,105 +2,106 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LeanGS — Choose scene</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f2" />
+  <meta name="description" content="LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color. ACM Multimedia 2026. Explore 13 interactive 3D scenes." />
+  <meta property="og:title" content="LeanGS · Compact scenes, rich detail" />
+  <meta property="og:description" content="96.3% smaller 3D Gaussian Splatting models. Explore the paper and 13 interactive scenes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/previews/garden.jpg" />
+  <title>LeanGS · ACM Multimedia 2026</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/project.css" />
 </head>
-<body class="page-choose">
-  <div class="choose-bg" aria-hidden="true"></div>
-  <main class="choose-shell">
-    <header class="choose-hero">
-      <p class="choose-eyebrow">3D Gaussian Viewer</p>
-      <h1>LeanGS Web Viewer</h1>
-      <p class="subtitle">
-        Select a scene on this page, then open the dedicated viewer. Each scene loads in a fresh page so switching scenes stays reliable.
-      </p>
-    </header>
-
-    <div id="protocol-banner" class="protocol-banner" hidden>
-      <strong>Use a local web server.</strong>
-      Opening HTML files directly (<code>file://</code>) breaks PLY loading. Run
-      <code>python3 -m http.server 8080</code> and visit
-      <code>http://localhost:8080/</code>.
-    </div>
-
-    <div class="choose-grid">
-      <section class="choose-card">
-        <div class="card-badge">A</div>
-        <h2>Built-in demos</h2>
-        <p class="card-desc">Compact LeanGS scenes with optional view-dependent MLP highlights.</p>
-        <label class="field">
-          <span>Scene</span>
-          <select id="scene-select">
-            <option value="" selected>— choose —</option>
-            <optgroup label="Deep Blending">
-              <option value="playroom">playroom · ~13 MB</option>
-              <option value="drjohnson">drjohnson · ~19 MB</option>
-            </optgroup>
-            <optgroup label="Mip-NeRF 360">
-              <option value="bicycle">bicycle · ~40 MB</option>
-              <option value="bonsai">bonsai · ~19 MB</option>
-              <option value="counter">counter · ~15 MB</option>
-              <option value="flowers">flowers · ~35 MB</option>
-              <option value="garden">garden · ~57 MB</option>
-              <option value="kitchen">kitchen · ~27 MB</option>
-              <option value="room">room · ~15 MB</option>
-              <option value="stump">stump · ~29 MB</option>
-              <option value="treehill">treehill · ~29 MB</option>
-            </optgroup>
-            <optgroup label="Tanks &amp; Temples">
-              <option value="train">train · ~16 MB</option>
-              <option value="truck">truck · ~18 MB</option>
-            </optgroup>
-          </select>
-        </label>
-        <label class="field checkbox mlp-only">
-          <input type="checkbox" id="mlp-default" />
-          <span>Enable MLP highlights in viewer</span>
-        </label>
-        <button id="open-demo" type="button" class="btn-primary">Open viewer</button>
-      </section>
-
-      <section class="choose-card">
-        <div class="card-badge">B</div>
-        <h2>LeanGS upload</h2>
-        <p class="card-desc"><code>scene.ply</code> with <code>alpha_*</code> plus <code>basis.json</code>.</p>
-        <label class="field">
-          <span>scene.ply</span>
-          <input type="file" id="file-ply" accept=".ply" />
-        </label>
-        <label class="field">
-          <span>basis.json</span>
-          <input type="file" id="file-basis" accept=".json" />
-        </label>
-        <label class="field">
-          <span>direction_lut.bin <em>(optional, faster MLP)</em></span>
-          <input type="file" id="file-lut" accept=".bin" />
-        </label>
-        <button id="open-local" type="button" class="btn-primary">Open viewer</button>
-      </section>
-
-      <section class="choose-card choose-card-accent">
-        <div class="card-badge">C</div>
-        <h2>Standard 3DGS (SH)</h2>
-        <p class="card-desc">
-          Standard INRIA-style <code>point_cloud.ply</code> with <code>f_rest_*</code>. View-dependent color via spherical harmonics — <em>no MLP</em>.
-        </p>
-        <label class="field">
-          <span>point_cloud.ply</span>
-          <input type="file" id="file-ply-sh3" accept=".ply" />
-        </label>
-        <button id="open-sh3" type="button" class="btn-accent">Open viewer</button>
-      </section>
-    </div>
-
-    <p id="status" class="status choose-status">Pick a scene, then open the viewer.</p>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4ZM14 3v5h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H4v14h4"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="LeanGS home"><span class="brand-symbol" aria-hidden="true">✳</span> LeanGS<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation"><a href="#explore">Explore scenes</a><a href="#method">The method</a><a href="#citation">Citation</a></nav>
+    <a class="header-code" href="https://github.com/xmdcv/LeanGS">Source code <svg><use href="#external"/></svg></a>
+  </header>
+  <main id="main">
+    <section class="hero section-wrap" aria-labelledby="paper-title">
+      <div class="hero-copy">
+        <p class="eyebrow venue"><span class="live-dot"></span> ACM MULTIMEDIA 2026 <span class="venue-rule"></span> RESEARCH PROJECT</p>
+        <div class="hero-wordmark" aria-hidden="true">Lean<span>GS</span><i>.</i></div>
+        <h1 id="paper-title"><span class="sr-only">LeanGS: </span>Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color</h1>
+        <p class="hero-summary">Rich 3D scenes. A fraction of the data.<br>We make Gaussian splatting leaner, from the inside out.</p>
+        <div class="authors"><a href="https://github.com/xmdcv">Mingda Xu<sup>*</sup></a><span>Xuanchen Lu<sup>*</sup></span><span>Boyu Cao</span><span>Xiaohan Zhang</span><span>Qi Liu<sup>†</sup></span></div>
+        <p class="affiliation">South China University of Technology</p>
+        <p class="author-notes">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
+        <div class="hero-actions"><a class="button button-primary" href="#explore">Explore the scenes <svg><use href="#arrow"/></svg></a><a class="button button-outline" href="https://doi.org/10.1145/3767308.3835628"><svg><use href="#paper"/></svg> Read paper</a><a class="button button-text" href="https://github.com/xmdcv/LeanGS"><svg><use href="#code"/></svg> Code</a></div>
+      </div>
+      <div class="hero-visual">
+        <a class="hero-scene" href="viewer.html?demo=garden" aria-label="Explore the Garden scene in 3D">
+          <img src="assets/previews/garden.jpg" alt="The Garden scene rendered with LeanGS: a wooden table surrounded by plants" width="1200" height="800" fetchpriority="high" />
+          <span class="image-label"><span class="live-dot"></span> REAL SCENE. COMPACT REPRESENTATION.</span>
+          <span class="hero-image-bottom"><span><small>STEP INSIDE</small><strong>Garden</strong><em>Mip-NeRF 360</em></span><span class="round-play"><svg><use href="#play"/></svg></span></span>
+        </a>
+        <div class="scene-caption"><span><span class="caption-dot"></span> Rendered in your browser</span><span>Drag to orbit. Scroll to explore.</span></div>
+        <div class="floating-note"><span class="note-icon">↘</span><span><strong>Less to store.<br>More to explore.</strong><small>Compact by design.</small></span></div>
+      </div>
+    </section>
+    <section class="metrics section-wrap" aria-label="Paper results averaged across 13 scenes">
+      <div class="metric-intro"><span class="eyebrow">SMALLER FOOTPRINT.</span><p>A bigger possibility<br>for immersive 3D.</p></div>
+      <div class="metric"><strong>24.88<span> MB</span></strong><p>Average model size</p></div>
+      <div class="metric"><strong>96.3<span>%</span></strong><p>Less storage than standard 3DGS</p></div>
+      <div class="metric"><strong>0.06<span> dB</span></strong><p>Average PSNR decrease</p></div>
+      <p class="metrics-note">Paper results across 13 benchmark scenes, before optional post-hoc compression. Browser export download sizes are listed below.</p>
+    </section>
+    <section class="explore-section" id="explore" aria-labelledby="explore-title"><div class="section-wrap">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE INTERACTIVE COLLECTION</p><h2 id="explore-title">A little data.<br><em>A whole world.</em></h2></div><p>Thirteen scenes, ready to explore.<br>Pick a scene and move through it in 3D.<br><span>No installation required.</span></p></div>
+      <div class="collection-toolbar"><div class="filters" role="group" aria-label="Filter scenes by dataset"><button type="button" data-filter="all" aria-pressed="true">All scenes <span>13</span></button><button type="button" data-filter="mip" aria-pressed="false">Mip-NeRF 360 <span>9</span></button><button type="button" data-filter="deep" aria-pressed="false">Deep Blending <span>2</span></button><button type="button" data-filter="tanks" aria-pressed="false">Tanks &amp; Temples <span>2</span></button></div><p id="scene-count" aria-live="polite">13 scenes to explore</p></div>
+      <div class="scene-grid" id="scene-grid"><a class="scene-card" data-dataset="mip" href="viewer.html?demo=garden" aria-label="Explore Garden in 3D"><div class="scene-image"><img src="assets/previews/garden.jpg" alt="LeanGS rendering of the Garden scene" width="1200" height="800" loading="lazy"/><span class="scene-index">01 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Garden</h3><p>Mip-NeRF 360</p></div><span class="scene-size">59.6 MB</span></div></a>
+<a class="scene-card" data-dataset="mip" href="viewer.html?demo=bicycle" aria-label="Explore Bicycle in 3D"><div class="scene-image"><img src="assets/previews/bicycle.jpg" alt="LeanGS rendering of the Bicycle scene" width="1200" height="800" loading="lazy"/><span class="scene-index">02 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Bicycle</h3><p>Mip-NeRF 360</p></div><span class="scene-size">42.3 MB</span></div></a>
+<a class="scene-card" data-dataset="mip" href="viewer.html?demo=bonsai" aria-label="Explore Bonsai in 3D"><div class="scene-image"><img src="assets/previews/bonsai.jpg" alt="LeanGS rendering of the Bonsai scene" width="1200" height="800" loading="lazy"/><span class="scene-index">03 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Bonsai</h3><p>Mip-NeRF 360</p></div><span class="scene-size">20.6 MB</span></div></a>
+<a class="scene-card" data-dataset="deep" href="viewer.html?demo=playroom" aria-label="Explore Playroom in 3D"><div class="scene-image"><img src="assets/previews/playroom.jpg" alt="LeanGS rendering of the Playroom scene" width="1200" height="800" loading="lazy"/><span class="scene-index">04 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Playroom</h3><p>Deep Blending</p></div><span class="scene-size">13.9 MB</span></div></a>
+<a class="scene-card" data-dataset="tanks" href="viewer.html?demo=truck" aria-label="Explore Truck in 3D"><div class="scene-image"><img src="assets/previews/truck.jpg" alt="LeanGS rendering of the Truck scene" width="1200" height="800" loading="lazy"/><span class="scene-index">05 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Truck</h3><p>Tanks &amp; Temples</p></div><span class="scene-size">19.7 MB</span></div></a>
+<a class="scene-card" data-dataset="mip" href="viewer.html?demo=kitchen" aria-label="Explore Kitchen in 3D"><div class="scene-image"><img src="assets/previews/kitchen.jpg" alt="LeanGS rendering of the Kitchen scene" width="1200" height="800" loading="lazy"/><span class="scene-index">06 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Kitchen</h3><p>Mip-NeRF 360</p></div><span class="scene-size">28.9 MB</span></div></a>
+<a class="scene-card" data-dataset="mip" href="viewer.html?demo=room" aria-label="Explore Room in 3D"><div class="scene-image"><img src="assets/previews/room.jpg" alt="LeanGS rendering of the Room scene" width="1200" height="800" loading="lazy"/><span class="scene-index">07 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Room</h3><p>Mip-NeRF 360</p></div><span class="scene-size">15.7 MB</span></div></a>
+<a class="scene-card" data-dataset="mip" href="viewer.html?demo=counter" aria-label="Explore Counter in 3D"><div class="scene-image"><img src="assets/previews/counter.jpg" alt="LeanGS rendering of the Counter scene" width="1200" height="800" loading="lazy"/><span class="scene-index">08 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Counter</h3><p>Mip-NeRF 360</p></div><span class="scene-size">16.0 MB</span></div></a>
+<a class="scene-card" data-dataset="mip" href="viewer.html?demo=flowers" aria-label="Explore Flowers in 3D"><div class="scene-image"><img src="assets/previews/flowers.jpg" alt="LeanGS rendering of the Flowers scene" width="1200" height="800" loading="lazy"/><span class="scene-index">09 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Flowers</h3><p>Mip-NeRF 360</p></div><span class="scene-size">36.8 MB</span></div></a>
+<a class="scene-card" data-dataset="mip" href="viewer.html?demo=stump" aria-label="Explore Stump in 3D"><div class="scene-image"><img src="assets/previews/stump.jpg" alt="LeanGS rendering of the Stump scene" width="1200" height="800" loading="lazy"/><span class="scene-index">10 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Stump</h3><p>Mip-NeRF 360</p></div><span class="scene-size">31.0 MB</span></div></a>
+<a class="scene-card" data-dataset="mip" href="viewer.html?demo=treehill" aria-label="Explore Treehill in 3D"><div class="scene-image"><img src="assets/previews/treehill.jpg" alt="LeanGS rendering of the Treehill scene" width="1200" height="800" loading="lazy"/><span class="scene-index">11 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Treehill</h3><p>Mip-NeRF 360</p></div><span class="scene-size">30.6 MB</span></div></a>
+<a class="scene-card" data-dataset="deep" href="viewer.html?demo=drjohnson" aria-label="Explore Dr. Johnson in 3D"><div class="scene-image"><img src="assets/previews/drjohnson.jpg" alt="LeanGS rendering of the Dr. Johnson scene" width="1200" height="800" loading="lazy"/><span class="scene-index">12 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Dr. Johnson</h3><p>Deep Blending</p></div><span class="scene-size">19.9 MB</span></div></a>
+<a class="scene-card" data-dataset="tanks" href="viewer.html?demo=train" aria-label="Explore Train in 3D"><div class="scene-image"><img src="assets/previews/train.jpg" alt="LeanGS rendering of the Train scene" width="1200" height="800" loading="lazy"/><span class="scene-index">13 / 13</span><span class="scene-open" aria-hidden="true"><svg><use href="#external"/></svg></span></div><div class="scene-info"><div><h3>Train</h3><p>Tanks &amp; Temples</p></div><span class="scene-size">17.1 MB</span></div></a></div>
+      <p class="collection-note">Each scene opens in its own viewer. View-dependent color can be enabled in the viewer. A desktop browser is recommended.</p>
+    </div></section>
+    <section class="method-section section-wrap" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / THE IDEA BEHIND THE SIZE</p><h2 id="method-title">Keep what matters.<br><em>Share the rest.</em></h2></div><p>Two complementary ideas.<br>One compact representation.<br><span>Optimized together during training.</span></p></div>
+      <div class="method-pair"><article><span class="method-number">01</span><h3>Attention-weighted pruning</h3><p>Use rendering contribution to identify the Gaussians that matter. An energy-retention objective adapts the pruning budget to each scene.</p><span class="method-tag">Fewer primitives</span></article><article><span class="method-number">02</span><h3>Factored view-dependent color</h3><p>Represent view-dependent appearance with five scalar weights over a shared learned basis, reducing per-Gaussian attributes from 62 to 22.</p><span class="method-tag">Less data per primitive</span></article></div>
+      <figure class="paper-figure"><img src="assets/paper/pipeline.png" width="1302" height="528" alt="LeanGS pipeline: attention-weighted pruning reduces Gaussian count, and factored view-dependent color reduces per-Gaussian attributes from 62 to 22" loading="lazy"/><figcaption>Two modules, trained end to end. The resulting representation remains compatible with further post-hoc compression.</figcaption></figure>
+      <details class="paper-detail"><summary>View the paper's visual comparison <span>+</span></summary><figure><img src="assets/paper/teaser.webp" width="2400" height="867" alt="Paper figure comparing LeanGS with PUP 3D-GS on Truck and Playroom and reporting ranks across compared methods" loading="lazy"/><figcaption>Original comparison figure from the paper. See the paper for the complete evaluation and comparison settings.</figcaption></figure></details>
+    </section>
+    <section class="local-section section-wrap" id="local" aria-labelledby="local-title">
+      <div class="local-intro"><p class="eyebrow">YOUR SCENE, TOO</p><h2 id="local-title">Bring your own Gaussians.</h2><p>Already have a model? Open it directly in your browser.<br>Your selected files stay on this device.</p></div>
+      <details class="upload-details"><summary>Open a local model <svg><use href="#arrow"/></svg></summary><div class="upload-content">
+        <div id="protocol-banner" class="protocol-banner" hidden>To load models, serve this folder with <code>python3 -m http.server 8765</code> and open <code>http://localhost:8765</code>.</div>
+        <div class="upload-grid"><section><h3>LeanGS model</h3><p>Load the scene and its shared color basis.</p><label class="field"><span>Scene · scene.ply</span><input type="file" id="file-ply" accept=".ply"/></label><label class="field"><span>Color basis · basis.json</span><input type="file" id="file-basis" accept=".json"/></label><label class="field"><span>Direction lookup · direction_lut.bin (optional)</span><input type="file" id="file-lut" accept=".bin"/></label><label class="checkbox"><input type="checkbox" id="mlp-default"/><span>Enable view-dependent color</span></label><button class="button button-primary" type="button" id="open-local">Open LeanGS model <svg><use href="#arrow"/></svg></button></section><section><h3>Standard 3DGS model</h3><p>Load a standard point cloud with spherical-harmonic color.</p><label class="field"><span>Point cloud · point_cloud.ply</span><input type="file" id="file-ply-sh3" accept=".ply"/></label><button class="button button-outline" type="button" id="open-sh3">Open standard model <svg><use href="#arrow"/></svg></button></section></div>
+        <p id="status" class="status" role="status" aria-live="polite">Select your model files to get started.</p>
+      </div></details>
+    </section>
+    <section class="citation-section" id="citation" aria-labelledby="citation-title"><div class="section-wrap citation-layout"><div><p class="eyebrow">03 / BUILD ON THIS WORK</p><h2 id="citation-title">A small citation.<br><em>A big thank you.</em></h2><p>If you find LeanGS useful in your research,<br>please consider citing our paper.</p><a class="text-link" href="https://doi.org/10.1145/3767308.3835628">ACM Multimedia 2026 <svg><use href="#external"/></svg></a></div><div class="citation-box"><div class="citation-bar"><span>BIBTEX</span><button id="copy-citation" type="button"><svg><use href="#copy"/></svg> <span>Copy citation</span></button></div><pre><code id="bibtex">@inproceedings{xu2026leangs,
+  title = {LeanGS: Compact 3D Gaussian Splatting
+    with Attention-Weighted Pruning and
+    Factored View-Dependent Color},
+  author = {Xu, Mingda and Lu, Xuanchen and
+    Cao, Boyu and Zhang, Xiaohan and Liu, Qi},
+  booktitle = {Proceedings of the 34th ACM
+    International Conference on Multimedia},
+  year = {2026},
+  doi = {10.1145/3767308.3835628}
+}</code></pre><p id="copy-status" class="sr-only" aria-live="polite"></p></div></div></section>
   </main>
-  <script type="module" src="js/choose.js?v=25"></script>
-  <script>
-    if (location.protocol === "file:") {
-      document.getElementById("protocol-banner").hidden = false;
-    }
-  </script>
+  <footer class="site-footer section-wrap"><a class="brand" href="#">LeanGS<span class="brand-dot">.</span></a><p>South China University of Technology · ACM Multimedia 2026</p><a href="https://github.com/mkkellogg/GaussianSplats3D">Viewer powered by GaussianSplats3D <svg><use href="#external"/></svg></a></footer>
+  <script type="module" src="js/choose.js?v=26"></script><script type="module" src="js/project.js?v=1"></script>
 </body>
 </html>

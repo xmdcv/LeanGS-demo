@@ -12,7 +12,7 @@ import {
   applyViewJsonToViewer,
   applyBoundsToViewer,
   applySavedKelloggView,
-} from "./camera.js?v=21";
+} from "./camera.js?v=26";
 import { GaussianViewer } from "./gaussian-viewer.js?v=21";
 import { getUpload, deleteUpload } from "./scene-store.js";
 

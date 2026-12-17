@@ -1,0 +1,22 @@
+{
+  "three.module.js": {
+    "source": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js",
+    "sha256": "c4c0f7bb4cd7c18b1bb04f1c606bbcc58da6430eb7b09b3eb5f2877b87dc115a"
+  },
+  "three.LICENSE.txt": {
+    "source": "https://cdn.jsdelivr.net/npm/three@0.171.0/LICENSE",
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  "gaussian-splats-3d.module.js": {
+    "source": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js",
+    "sha256": "f273394134c9174e49bf42bb4ea0945caaad4fdd63023b8996cc6cd248f52a6b"
+  },
+  "gaussian-splats-3d.LICENSE.txt": {
+    "source": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/LICENSE",
+    "sha256": "eaf88512a83fc007481fee3c10b6b6e3dbab64bd6d0d3c64416decf86dbc9440"
+  },
+  "three.core.js": {
+    "source": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.core.js",
+    "sha256": "ad0eb850a183c828dfb01f45b63920fca0e1b56a0fe9c4f7f6532019f9c48987"
+  }
+}

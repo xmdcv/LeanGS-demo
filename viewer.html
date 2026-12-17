@@ -5,34 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LeanGS — Viewer</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/viewer.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js",
-      "@mkkellogg/gaussian-splats-3d": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js"
+      "three": "./js/vendor/three.module.js",
+      "@mkkellogg/gaussian-splats-3d": "./js/vendor/gaussian-splats-3d.module.js"
     }
   }
   </script>
 </head>
 <body class="page-viewer">
-  <div id="hud"></div>
+  <div id="hud" hidden></div>
   <div id="sidebar">
-    <a class="back-link" href="index.html">← Choose another scene</a>
+    <a class="back-link" href="index.html#explore">← Back to the collection</a>
+    <p class="viewer-brand">LeanGS <span>SCENE EXPLORER</span></p>
     <h1 id="scene-title">Loading…</h1>
     <p id="scene-mode" class="scene-mode-label"></p>
 
     <div id="mlp-section">
       <label class="field checkbox">
         <input type="checkbox" id="mlp-toggle" />
-        <span>LeanGS MLP highlights</span>
+        <span>View-dependent color</span>
       </label>
-      <p class="hint-inline">Only for LeanGS demos (not standard 3DGS SH).</p>
+      <p class="hint-inline">Adds appearance changes as you move.</p>
     </div>
 
     <button id="reset-view" type="button" class="secondary">Reset view</button>
+    <div class="viewer-tools"><button id="fullscreen" type="button">Full screen ↗</button><button id="toggle-stats" type="button" aria-expanded="false" aria-controls="hud">Statistics</button></div>
+    <p class="viewer-help">Drag to orbit · Right-drag to pan<br>Scroll or pinch to zoom</p>
     <p id="status" class="status">Loading scene...</p>
   </div>
   <div id="viewer-root"></div>
-  <script type="module" src="js/viewer-main.js?v=25"></script>
+  <script type="module" src="js/viewer-main.js?v=26"></script>
+  <script type="module" src="js/viewer-ui.js"></script>
 </body>
 </html>

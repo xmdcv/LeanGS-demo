@@ -1,4 +1,24 @@
-# LeanGS Web Viewer
+# LeanGS · Project Page & Interactive Viewer
+
+**ACM Multimedia 2026**
+
+Mingda Xu · Xuanchen Lu · Boyu Cao · Xiaohan Zhang · Qi Liu
+
+South China University of Technology
+
+[Paper](https://doi.org/10.1145/3767308.3835628) · [Training code](https://github.com/xmdcv/LeanGS) · [Deployment guide](docs/DEPLOYMENT.md)
+
+The project page includes the paper overview, 13 real scene previews, dataset filters, the method figure, a copyable citation, and local model loading. The viewer uses bundled, fixed-version dependencies so scene loading does not depend on an external CDN. The original anonymous repository is kept separately.
+
+## Preview this project page
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Open <http://localhost:8765/>. Files must be served over HTTP; opening the HTML directly does not support model loading.
+
+## Viewer details
 
 Browser-based viewer for **LeanGS** Gaussian splat assets (`scene.ply` + shared `basis.json` MLP).
 
@@ -80,8 +100,10 @@ Push to `main`; Pages serves from repository root (`index.html`).
 
 `sharedMemoryForWorkers` is disabled so sorting works without COOP/COEP headers.
 
-See `docs/ANON_DEPLOY.md` for anonymous rebuttal deployment checklist.
+See [Deployment guide](docs/DEPLOYMENT.md) for the official project deployment. The original anonymous deployment notes remain in `docs/ANON_DEPLOY.md` for provenance.
 
 ## License
 
 MIT — demo viewer code only. Bundled scene assets are for academic review.
+
+Vendored Three.js 0.171.0 and GaussianSplats3D 0.4.7 retain their MIT license notices under `js/vendor/`. Source URLs and SHA-256 checksums are recorded in `js/vendor/sources.json`. Paper figures are from the LeanGS camera-ready manuscript and are separate from the viewer code license.
