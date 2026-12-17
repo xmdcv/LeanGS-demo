@@ -24,7 +24,20 @@
         "vertical_amplitude": 0.025,
         "same_for_both_methods": true
       },
-      "renderer": "GaussianSplats3D 0.4.7; same geometry renderer for both methods"
+      "renderer": "GaussianSplats3D 0.4.7; same geometry renderer for both methods",
+      "storage_comparison": {
+        "baseline_bytes": 303294620,
+        "leangs_bytes": 15964621,
+        "leangs_files": {
+          "scene.ply": 14749683,
+          "basis.json": 969166,
+          "direction_lut.bin": 245772
+        },
+        "size_ratio": 18.997921717026667,
+        "storage_reduction_percent": 94.73626634062946,
+        "unit": "MB = 1000000 bytes",
+        "scope": "Uncompressed demo model files, including shared color data. Camera metadata excluded for both methods."
+      }
     },
     {
       "scene": "room",
@@ -50,7 +63,20 @@
         "vertical_amplitude": 0.025,
         "same_for_both_methods": true
       },
-      "renderer": "GaussianSplats3D 0.4.7; same geometry renderer for both methods"
+      "renderer": "GaussianSplats3D 0.4.7; same geometry renderer for both methods",
+      "storage_comparison": {
+        "baseline_bytes": 395158780,
+        "leangs_bytes": 15694591,
+        "leangs_files": {
+          "scene.ply": 14479347,
+          "basis.json": 969472,
+          "direction_lut.bin": 245772
+        },
+        "size_ratio": 25.178023434952845,
+        "storage_reduction_percent": 96.0282823527292,
+        "unit": "MB = 1000000 bytes",
+        "scope": "Uncompressed demo model files, including shared color data. Camera metadata excluded for both methods."
+      }
     }
   ],
   "purpose": "Illustrative browser rendering, not a new quantitative benchmark"

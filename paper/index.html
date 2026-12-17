@@ -41,10 +41,10 @@
     </header>
 
     <section class="content overview-section" id="overview">
-      <h2>What makes LeanGS worth a closer look?</h2>
+      <h2>Similar visual quality. <strong>96.3% less storage.</strong></h2>
       <p class="overview-lead">A <strong>compact representation learned directly during training</strong>, ready to render without a mandatory post-hoc compression stage.</p>
       <ul class="key-points">
-        <li><strong>24.88 MB average models — 96.3% less storage.</strong> Compact scenes with only a <strong>0.06 dB average PSNR decrease</strong> relative to standard 3DGS.</li>
+        <li><strong>24.88 MB average models across 13 scenes — 96.3% less storage.</strong> Compact scenes with only a <strong>0.06 dB average PSNR decrease</strong> relative to standard 3DGS.</li>
         <li><strong>Scene-adaptive pruning.</strong> One shared energy threshold automatically yields different pruning budgets for scenes with different redundancy.</li>
         <li><strong>Less data per Gaussian.</strong> A shared view basis reduces per-Gaussian attributes from <strong>62 to 22</strong> while retaining view-dependent appearance.</li>
         <li><strong>Compatible with further compression.</strong> Optional post-hoc quantization reduces the paper's models further to <strong>9.2 MB</strong>.</li>
@@ -52,12 +52,21 @@
     </section>
 
     <section class="tinted comparison-section" id="comparisons"><div class="content">
-      <h2>Same camera path. Two representations.</h2>
-      <p class="section-lead">Compare <strong>standard 3DGS</strong> and <strong>LeanGS</strong> in motion.</p>
+      <h2>Similar quality. <strong>Much smaller model files.</strong></h2>
+      <p class="section-lead">LeanGS preserves the scene's appearance with <strong>a fraction of the model storage</strong>. Watch both methods move along the same camera path.</p>
       <div class="comparison-tabs" role="tablist" aria-label="Comparison scene"><button type="button" role="tab" id="tab-counter" aria-controls="comparison-counter" aria-selected="true" tabindex="0">Counter</button><button type="button" role="tab" id="tab-room" aria-controls="comparison-room" aria-selected="false" tabindex="-1">Room</button></div>
-      <div class="comparison-panel" id="comparison-counter" role="tabpanel" aria-labelledby="tab-counter"><video controls muted loop playsinline preload="metadata" poster="../assets/videos/counter-comparison.webp" width="1280" height="500"><source src="../assets/videos/counter-comparison.mp4" type="video/mp4" />Your browser does not support embedded video.</video></div>
-      <div class="comparison-panel" id="comparison-room" role="tabpanel" aria-labelledby="tab-room" hidden><video controls muted loop playsinline preload="metadata" poster="../assets/videos/room-comparison.webp" width="1280" height="500"><source src="../assets/videos/room-comparison.mp4" type="video/mp4" />Your browser does not support embedded video.</video></div>
-      <p class="comparison-note">Both methods follow the <strong>same camera trajectory</strong>, with view-dependent color enabled. The standard 3DGS side uses the authors' <a href="https://github.com/graphdeco-inria/gaussian-splatting#evaluation">official 30K pretrained models</a>; the LeanGS side uses our bundled demo models.</p>
+      <div class="comparison-panel" id="comparison-counter" role="tabpanel" aria-labelledby="tab-counter"><div class="comparison-stats" aria-label="Model storage comparison">
+        <div class="comparison-method"><p>Standard 3DGS</p><strong>303.3 <span>MB</span></strong></div>
+        <div class="comparison-saving"><strong>19.0× smaller</strong><p>94.7% less storage</p></div>
+        <div class="comparison-method comparison-ours"><p>LeanGS (ours)</p><strong>16.0 <span>MB</span></strong></div>
+      </div><video controls muted loop playsinline preload="metadata" poster="../assets/videos/counter-comparison.webp" width="1280" height="500"><source src="../assets/videos/counter-comparison.mp4" type="video/mp4" />Your browser does not support embedded video.</video></div>
+      <div class="comparison-panel" id="comparison-room" role="tabpanel" aria-labelledby="tab-room" hidden><div class="comparison-stats" aria-label="Model storage comparison">
+        <div class="comparison-method"><p>Standard 3DGS</p><strong>395.2 <span>MB</span></strong></div>
+        <div class="comparison-saving"><strong>25.2× smaller</strong><p>96.0% less storage</p></div>
+        <div class="comparison-method comparison-ours"><p>LeanGS (ours)</p><strong>15.7 <span>MB</span></strong></div>
+      </div><video controls muted loop playsinline preload="metadata" poster="../assets/videos/room-comparison.webp" width="1280" height="500"><source src="../assets/videos/room-comparison.mp4" type="video/mp4" />Your browser does not support embedded video.</video></div>
+      <p class="comparison-size-note">Sizes refer to <strong>uncompressed model files</strong>, including LeanGS's shared color data. MB = 1,000,000 bytes.</p>
+      <p class="comparison-note">Both methods use the <strong>same camera path</strong>, with view-dependent color enabled. Standard 3DGS uses the authors' <a href="https://github.com/graphdeco-inria/gaussian-splatting#evaluation">official 30K pretrained models</a>; LeanGS uses the models in this demo.</p>
     </div></section>
 
     <section class="tinted" id="results"><div class="content">
