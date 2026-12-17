@@ -2,7 +2,7 @@
 
 **ACM Multimedia 2026**
 
-[Paper](https://doi.org/10.1145/3767308.3835628) · [Paper homepage](paper/) · [Training code](https://github.com/xmdcv/LeanGS) · [Deployment guide](docs/DEPLOYMENT.md)
+[Paper](https://doi.org/10.1145/3767308.3835628) · [Paper homepage](https://xmdcv.github.io/LeanGS-demo/paper/) · [Interactive demo](https://xmdcv.github.io/LeanGS-demo/) · [Training code](https://github.com/xmdcv/LeanGS) · [Deployment guide](docs/DEPLOYMENT.md)
 
 The project page includes the paper overview, 13 real scene previews, dataset filters, the method figure, a copyable citation, and local model loading. The viewer uses bundled, fixed-version dependencies so scene loading does not depend on an external CDN. The original anonymous repository is kept separately.
 
@@ -92,7 +92,9 @@ For LUT export, point `--training_src` (or `TRAINING_SRC`) at the training codeb
 
 ## GitHub Pages
 
-Push to `main`; Pages serves from repository root (`index.html`).
+The [paper homepage](https://xmdcv.github.io/LeanGS-demo/paper/) and [interactive scene collection](https://xmdcv.github.io/LeanGS-demo/) are served from this repository.
+
+After pushing an update to `main`, manually run **Deploy GitHub Pages** in the repository Actions tab and set `confirm_publication` to `true`. Publishing requires a public repository; pushing alone does not deploy the website.
 
 `sharedMemoryForWorkers` is disabled so sorting works without COOP/COEP headers.
 
