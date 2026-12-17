@@ -24,12 +24,11 @@
 </head>
 <body>
   <a class="skip" href="#abstract">Skip to content</a>
-  <nav class="topnav" aria-label="Page navigation"><a class="wordmark" href="#">LeanGS</a><div><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="../index.html#explore">Interactive demo ↗</a></div></nav>
+  <nav class="topnav" aria-label="Page navigation"><a class="wordmark" href="#">LeanGS</a><div><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="../index.html#explore">Interactive demo ↗</a></div></nav>
   <main>
     <header class="paper-header content">
-      <p class="venue">ACM MULTIMEDIA 2026</p>
-      <h1>LeanGS</h1>
-      <h2 class="paper-title">Compact 3D Gaussian Splatting with<br class="desktop-break" /> Attention-Weighted Pruning and<br class="desktop-break" /> Factored View-Dependent Color</h2>
+      <p class="venue">ACM Multimedia 2026</p>
+      <h1 class="paper-title"><span class="title-line"><strong>LeanGS:</strong> Compact 3D Gaussian Splatting</span><span class="title-line">with Attention-Weighted Pruning and Factored View-Dependent Color</span></h1>
       <div class="authors"><a href="https://github.com/xmdcv">Mingda Xu<sup>*</sup></a><span>Xuanchen Lu<sup>*</sup></span><span>Boyu Cao</span><span>Xiaohan Zhang</span><span>Qi Liu<sup>†</sup></span></div>
       <p class="institution">South China University of Technology</p>
       <p class="author-note">* Equal contribution &nbsp;&nbsp; † Corresponding author</p>
@@ -41,19 +40,31 @@
       </div>
     </header>
 
-    <figure class="teaser content"><img src="../assets/paper/teaser.webp" alt="Paper overview. On Truck and Playroom, LeanGS preserves visual quality with smaller models than PUP 3D-GS. A radar plot summarizes ranks across the compared methods." width="2400" height="867" fetchpriority="high" /><figcaption><strong>Compact scenes, preserved detail.</strong> LeanGS reduces standard 3DGS storage by 96.3%, with a 0.06 dB average PSNR decrease across 13 benchmark scenes.</figcaption></figure>
-
-    <section class="content abstract-section" id="abstract">
-      <h2>Abstract</h2>
-      <p>3D Gaussian Splatting (3DGS) enables real-time, high-quality novel view synthesis, but its models routinely exceed 600 MB because each scene stores many primitives with high-dimensional view-dependent attributes. We present <strong>LeanGS</strong>, a compact 3DGS framework that jointly removes redundant primitives and reduces per-Gaussian appearance storage without post-hoc compression. For primitives, we interpret alpha blending as a rendering-attention mechanism and use an energy-retention objective to derive scene-adaptive pruning budgets. For appearance, we introduce Factored View-Dependent Color, which replaces 48 spherical-harmonic coefficients with 5 scalar weights over a shared view basis, reducing per-Gaussian attributes from 62 to 22. Across Mip-NeRF 360, Tanks &amp; Temples, and Deep Blending (13 scenes), LeanGS shrinks standard 3DGS models from 675 MB to 24.88 MB on average with 90% fewer Gaussians and only a 0.06 dB PSNR drop. It also remains compatible with post-hoc quantization, reaching 9.2 MB when further compressed.</p>
+    <section class="content overview-section" id="overview">
+      <h2>What makes LeanGS worth a closer look?</h2>
+      <p class="overview-lead">A <strong>compact representation learned directly during training</strong>, ready to render without a mandatory post-hoc compression stage.</p>
+      <ul class="key-points">
+        <li><strong>24.88 MB average models — 96.3% less storage.</strong> Compact scenes with only a <strong>0.06 dB average PSNR decrease</strong> relative to standard 3DGS.</li>
+        <li><strong>Scene-adaptive pruning.</strong> One shared energy threshold automatically yields different pruning budgets for scenes with different redundancy.</li>
+        <li><strong>Less data per Gaussian.</strong> A shared view basis reduces per-Gaussian attributes from <strong>62 to 22</strong> while retaining view-dependent appearance.</li>
+        <li><strong>Compatible with further compression.</strong> Optional post-hoc quantization reduces the paper's models further to <strong>9.2 MB</strong>.</li>
+      </ul>
     </section>
 
+    <section class="tinted comparison-section" id="comparisons"><div class="content">
+      <h2>Same camera path. Two representations.</h2>
+      <p class="section-lead">Compare <strong>standard 3DGS</strong> and <strong>LeanGS</strong> in motion.</p>
+      <div class="comparison-tabs" role="tablist" aria-label="Comparison scene"><button type="button" role="tab" id="tab-counter" aria-controls="comparison-counter" aria-selected="true" tabindex="0">Counter</button><button type="button" role="tab" id="tab-room" aria-controls="comparison-room" aria-selected="false" tabindex="-1">Room</button></div>
+      <div class="comparison-panel" id="comparison-counter" role="tabpanel" aria-labelledby="tab-counter"><video controls muted loop playsinline preload="metadata" poster="../assets/videos/counter-comparison.webp" width="1280" height="500"><source src="../assets/videos/counter-comparison.mp4" type="video/mp4" />Your browser does not support embedded video.</video></div>
+      <div class="comparison-panel" id="comparison-room" role="tabpanel" aria-labelledby="tab-room" hidden><video controls muted loop playsinline preload="metadata" poster="../assets/videos/room-comparison.webp" width="1280" height="500"><source src="../assets/videos/room-comparison.mp4" type="video/mp4" />Your browser does not support embedded video.</video></div>
+      <p class="comparison-note">Both methods follow the <strong>same camera trajectory</strong>, with view-dependent color enabled. The standard 3DGS side uses the authors' <a href="https://github.com/graphdeco-inria/gaussian-splatting#evaluation">official 30K pretrained models</a>; the LeanGS side uses our bundled demo models.</p>
+    </div></section>
+
     <section class="tinted" id="results"><div class="content">
-      <h2>Compact by design</h2>
-      <p class="section-lead">Reduce the number of primitives and the data stored for each one.</p>
+      <h2>Smaller models, competitive visual quality</h2>
+      <p class="section-lead">The storage–quality trade-off, across the methods compared in the paper.</p>
       <div class="result-highlights"><div><strong>24.88 <span>MB</span></strong><p>Average model size</p></div><div><strong>96.3<span>%</span></strong><p>Storage reduction</p></div><div><strong>0.06 <span>dB</span></strong><p>Average PSNR decrease</p></div></div>
-      <div class="table-wrap"><table><caption>Results reported in the paper across 13 benchmark scenes.</caption><thead><tr><th scope="col">Representation</th><th scope="col">Model size</th><th scope="col">Gaussians</th><th scope="col">Attributes per Gaussian</th></tr></thead><tbody><tr><th scope="row">Standard 3DGS</th><td>675.38 MB</td><td>3.01 M</td><td>62</td></tr><tr class="ours"><th scope="row">LeanGS (ours)</th><td>24.88 MB</td><td>0.29 M</td><td>22</td></tr></tbody></table></div>
-      <p class="result-note">Model size and Gaussian count are averages across the paper's 13 scenes. Results above are before optional post-hoc compression. Browser export download sizes are shown separately in the interactive viewer.</p>
+      <figure class="evidence-figure tradeoff-figure"><a href="../assets/paper/figure-6-tradeoff.webp"><img src="../assets/paper/figure-6-tradeoff.webp" width="1564" height="1150" alt="Figure 6: model size versus PSNR, with bubble area proportional to Gaussian count. LeanGS uses a compact direct training output." loading="lazy" /></a><figcaption><strong>Figure 6 · Size, quality, and complexity.</strong> The horizontal axis shows model size on a logarithmic scale; the vertical axis shows PSNR. Bubble area represents Gaussian count. <strong>Red outlines mark methods whose reported size includes post-hoc compression.</strong> Results are averaged across the paper's 13 scenes.</figcaption></figure>
     </div></section>
 
     <section class="content method-section" id="method">
@@ -63,13 +74,27 @@
       <div class="method-columns"><article><h3><span>01</span> Attention-weighted pruning</h3><p>Interpret alpha blending as rendering attention. Aggregate contributions over views and formulate pruning as an energy-retention problem to derive scene-adaptive pruning budgets.</p></article><article><h3><span>02</span> Factored view-dependent color</h3><p>Represent view-dependent appearance using five scalar mixing weights over a shared learned basis, replacing 48 spherical-harmonic coefficients and reducing per-Gaussian attributes from 62 to 22.</p></article></div>
     </section>
 
+    <section class="tinted adaptive-section" id="adaptive"><div class="content">
+      <h2>One threshold. Different scenes. Adaptive budgets.</h2>
+      <p class="section-lead"><strong>The pruning budget adapts to the scene</strong>, without assigning a separate pruning ratio to each scene.</p>
+      <figure class="evidence-figure"><a href="../assets/paper/figure-9-adaptive.webp"><img src="../assets/paper/figure-9-adaptive.webp" width="1585" height="985" alt="Figure 9: scene-adaptive pruning under the same energy threshold of 0.995, with cumulative ratios ranging from 20.6 percent to 40.1 percent across 13 scenes." loading="lazy" /></a><figcaption><strong>Figure 9 · Scene-adaptive pruning.</strong> All scenes use the same energy threshold of 0.995. Cumulative pruning ratios range from <strong>20.6% to 40.1%</strong>, measured relative to the <strong>FastGS baseline</strong>. The two colors show the contributions of the pruning stages at 15K and 22K iterations.</figcaption></figure>
+    </div></section>
+
+    <section class="content ablation-section" id="ablation">
+      <h2>Preserve structure. Remove low-contribution points.</h2>
+      <p class="section-lead">A visual ablation of the multi-view contribution aggregation used in pruning.</p>
+      <figure class="evidence-figure"><a href="../assets/paper/figure-3-ablation.webp"><img src="../assets/paper/figure-3-ablation.webp" width="1737" height="1295" alt="Figure 3: removed points without Top-M, with Top-M aggregation, a random subset, and the ground-truth Bicycle view." loading="lazy" /></a><figcaption><strong>Figure 3 · Why contribution aggregation matters.</strong> On Bicycle at 15K iterations, pruning without Top-M aggregation removes visible structural points. With aggregation over the <strong>four highest-contribution views</strong>, removed points are mainly floaters. A random subset and the reference image provide context; the energy threshold is 0.995.</figcaption></figure>
+    </section>
+
     <section class="tinted demo-section" id="demo"><div class="content">
       <h2>Explore the scenes</h2>
       <p class="section-lead">Move through real LeanGS scenes directly in your browser.</p>
       <div class="demo-grid"><a class="demo-card" href="../viewer.html?demo=garden"><img src="../assets/previews/garden.jpg" alt="Garden rendered with LeanGS" width="1200" height="800" loading="lazy" /><span><strong>Garden</strong><small>Mip-NeRF 360</small><em aria-hidden="true">↗</em></span></a><a class="demo-card" href="../viewer.html?demo=truck"><img src="../assets/previews/truck.jpg" alt="Truck rendered with LeanGS" width="1200" height="800" loading="lazy" /><span><strong>Truck</strong><small>Tanks &amp; Temples</small><em aria-hidden="true">↗</em></span></a><a class="demo-card" href="../viewer.html?demo=room"><img src="../assets/previews/room.jpg" alt="Room rendered with LeanGS" width="1200" height="800" loading="lazy" /><span><strong>Room</strong><small>Mip-NeRF 360</small><em aria-hidden="true">↗</em></span></a></div>
       <a class="all-scenes" href="../index.html#explore">Explore all 13 scenes <span aria-hidden="true">→</span></a>
-      <p class="demo-note">Scene images are actual viewer renders. Each scene opens in a dedicated viewer with orbit, zoom, and an optional view-dependent color mode.</p>
+      <p class="demo-note">Scene images are actual viewer renders. Each scene opens in a dedicated viewer with orbit, zoom, and a color option that adds learned appearance changes as the viewpoint moves.</p>
     </div></section>
+
+    <details class="content paper-abstract" id="abstract"><summary>Read the full abstract</summary><p>3D Gaussian Splatting (3DGS) enables real-time, high-quality novel view synthesis, but its models routinely exceed 600 MB because each scene stores many primitives with high-dimensional view-dependent attributes. We present <strong>LeanGS</strong>, a compact 3DGS framework that jointly removes redundant primitives and reduces per-Gaussian appearance storage without post-hoc compression. For primitives, we interpret alpha blending as a rendering-attention mechanism and use an energy-retention objective to derive scene-adaptive pruning budgets. For appearance, we introduce Factored View-Dependent Color, which replaces 48 spherical-harmonic coefficients with 5 scalar weights over a shared view basis, reducing per-Gaussian attributes from 62 to 22. Across Mip-NeRF 360, Tanks &amp; Temples, and Deep Blending (13 scenes), LeanGS shrinks standard 3DGS models from 675 MB to 24.88 MB on average with 90% fewer Gaussians and only a 0.06 dB PSNR drop. It also remains compatible with post-hoc quantization, reaching 9.2 MB when further compressed.</p></details>
 
     <section class="content citation-section" id="citation">
       <h2>Citation</h2><p>If you find this work useful, please consider citing our paper.</p>

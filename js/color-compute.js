@@ -218,11 +218,8 @@ export class ColorCompute {
     pass.setPipeline(this.pipeline);
     pass.setBindGroup(0, this.bindGroup);
 
-    for (let start = 0; start < this.count; start += this.batchSize) {
-      const batchCount = Math.min(this.batchSize, this.count - start);
-      this.writeUniforms(camX, camY, camZ, start, batchCount);
-      pass.dispatchWorkgroups(Math.ceil(batchCount / 256));
-    }
+    this.writeUniforms(camX, camY, camZ, 0, this.count);
+    pass.dispatchWorkgroups(Math.ceil(this.count / 256));
     pass.end();
     encoder.copyBufferToBuffer(this.colorsBuf, 0, this.colorsReadback, 0, this.count * 3 * 4);
     this.device.queue.submit([encoder.finish()]);
@@ -252,13 +249,13 @@ export class ColorCompute {
     try {
       await this.colorsReadback.mapAsync(GPUMapMode.READ);
       const mapped = new Float32Array(this.colorsReadback.getMappedRange());
+      this.cachedColors.set(mapped);
       this.colorsReadback.unmap();
       // Reject empty readback from a broken pipeline (would paint everything black).
       let sum = 0;
-      const checkN = Math.min(mapped.length, 300);
-      for (let i = 0; i < checkN; i++) sum += mapped[i];
+      const checkN = Math.min(this.cachedColors.length, 300);
+      for (let i = 0; i < checkN; i++) sum += this.cachedColors[i];
       if (sum > 1e-6) {
-        this.cachedColors.set(mapped);
         this._onColorsReady?.(this.cachedColors);
       }
       this._readPending = false;

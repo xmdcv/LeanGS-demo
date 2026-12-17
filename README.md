@@ -2,10 +2,6 @@
 
 **ACM Multimedia 2026**
 
-Mingda Xu · Xuanchen Lu · Boyu Cao · Xiaohan Zhang · Qi Liu
-
-South China University of Technology
-
 [Paper](https://doi.org/10.1145/3767308.3835628) · [Paper homepage](paper/) · [Training code](https://github.com/xmdcv/LeanGS) · [Deployment guide](docs/DEPLOYMENT.md)
 
 The project page includes the paper overview, 13 real scene previews, dataset filters, the method figure, a copyable citation, and local model loading. The viewer uses bundled, fixed-version dependencies so scene loading does not depend on an external CDN. The original anonymous repository is kept separately.

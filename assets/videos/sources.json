@@ -1,0 +1,57 @@
+{
+  "comparisons": [
+    {
+      "scene": "counter",
+      "video": "counter-comparison.mp4",
+      "frames": 144,
+      "fps": 24,
+      "duration_seconds": 6,
+      "same_camera_max_error": 2.220446049250313e-16,
+      "baseline_gaussians": 1222956,
+      "leangs_gaussians": 167604,
+      "baseline_model": {
+        "source": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/pretrained/models.zip",
+        "member": "counter/point_cloud/iteration_30000/point_cloud.ply",
+        "bytes": 303294620,
+        "crc32": 4079281069,
+        "sha256": "d676d3d9c4730933030e8cc02017bdf5c73c0ac58fafee05b8130f6369be39e4",
+        "training_iteration": 30000
+      },
+      "baseline_color": "Full degree-3 spherical harmonics",
+      "leangs_color": "Learned view-dependent basis using packaged direction lookup",
+      "trajectory": {
+        "horizontal_amplitude": 0.14,
+        "vertical_amplitude": 0.025,
+        "same_for_both_methods": true
+      },
+      "renderer": "GaussianSplats3D 0.4.7; same geometry renderer for both methods"
+    },
+    {
+      "scene": "room",
+      "video": "room-comparison.mp4",
+      "frames": 144,
+      "fps": 24,
+      "duration_seconds": 6,
+      "same_camera_max_error": 8.881784197001252e-16,
+      "baseline_gaussians": 1593376,
+      "leangs_gaussians": 164532,
+      "baseline_model": {
+        "source": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/pretrained/models.zip",
+        "member": "room/point_cloud/iteration_30000/point_cloud.ply",
+        "bytes": 395158780,
+        "crc32": 442712988,
+        "sha256": "7db92776b7ee8818866c00de62e1102dde344b5e83abf107e20accd88e2d9201",
+        "training_iteration": 30000
+      },
+      "baseline_color": "Full degree-3 spherical harmonics",
+      "leangs_color": "Learned view-dependent basis using packaged direction lookup",
+      "trajectory": {
+        "horizontal_amplitude": 0.14,
+        "vertical_amplitude": 0.025,
+        "same_for_both_methods": true
+      },
+      "renderer": "GaussianSplats3D 0.4.7; same geometry renderer for both methods"
+    }
+  ],
+  "purpose": "Illustrative browser rendering, not a new quantitative benchmark"
+}
